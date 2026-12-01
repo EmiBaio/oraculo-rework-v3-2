@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title id="page-title">Oráculo del Velo Astral • Códice del Arcano</title>
+  <meta name="description" content="Enciclopedia hermética e interactiva de los 78 Arcanos del Tarot. Explorá cada carta en dioramas 2.5D, sus nodos secretos, simbología Rider-Waite, psicología junguiana, psicomagia y significado en Luz y Sombra." />
+  <meta name="theme-color" content="#040207" />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="canonical" href="https://emibaio.github.io/oraculo-rework-v3-2/carta.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:site_name" content="Oráculo del Velo Astral" />
+  <meta property="og:title" content="Códice de los 78 Arcanos del Tarot | Oráculo del Velo Astral" />
+  <meta property="og:description" content="Enciclopedia hermética e interactiva de los 78 Arcanos del Tarot en Luz y Sombra: dioramas 2.5D, simbología Rider-Waite, nodos secretos, psicología junguiana y psicomagia." />
+  <meta property="og:url" content="https://emibaio.github.io/oraculo-rework-v3-2/carta.html" />
+  <meta property="og:image" content="https://emibaio.github.io/oraculo-rework-v3-2/img/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Códice de los 78 Arcanos del Tarot | Oráculo del Velo Astral" />
+  <meta name="twitter:description" content="Enciclopedia hermética e interactiva de los 78 Arcanos del Tarot en Luz y Sombra: dioramas 2.5D, simbología Rider-Waite, nodos secretos, psicología junguiana y psicomagia." />
+  <meta name="twitter:image" content="https://emibaio.github.io/oraculo-rework-v3-2/img/og-cover.jpg" />
+
+  <!-- Tailwind CSS, Simbología RWS (local) y Fuentes del Velo Astral -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="simbologia.css?v=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- React, ReactDOM, Framer Motion y Babel -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/framer-motion@10.18.0/dist/framer-motion.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    :root {
+      --bg-abyss: #040207;
+      --gold-primary: #fde047;
+      --gold-amber: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--bg-abyss);
+      color: #fffbeb;
+      font-family: 'Lora', 'Lora Fallback', Georgia, serif;
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(10, 5, 20, 0.6); }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(212, 175, 55, 0.7); }
+
+    .font-ui { font-family: 'Plus Jakarta Sans', 'Jakarta Fallback', system-ui, -apple-system, sans-serif; }
+    .font-body { font-family: 'Lora', 'Lora Fallback', Georgia, serif; }
+    .font-display, .font-cinzel, .font-cinzel-dec { font-family: 'Cinzel', Georgia, serif; }
+  </style>
+</head>
+<body class="bg-[#040207] text-amber-50 m-0 p-0 overflow-x-hidden font-body selection:bg-amber-400 selection:text-black">
+
+  <!-- Contenedor Raíz del Códice -->
+  <div id="root"></div>
+
+  <!-- 1. Bases de datos originales + Puente de Sincronización Léxica -->
+  <script src="datos_cartas.js"></script>
+  <script src="datos_cartas/datos_menores_bastos.js?v=8"></script>
+  <script src="datos_cartas/datos_menores_copas.js?v=8"></script>
+  <script src="datos_cartas/datos_menores_espadas.js?v=8"></script>
+  <script src="datos_cartas/datos_menores_oros.js?v=8"></script>
+  <script src="datos_cartas_menores.js?v=8"></script>
+  <script>
+    if (typeof MAJOR_ARCANA !== "undefined" && !window.MAJOR_ARCANA) window.MAJOR_ARCANA = MAJOR_ARCANA;
+    if (typeof REVERSED_DATA !== "undefined" && !window.REVERSED_DATA) window.REVERSED_DATA = REVERSED_DATA;
+    if (typeof MINOR_ARCANA !== "undefined" && !window.MINOR_ARCANA) window.MINOR_ARCANA = MINOR_ARCANA;
+
+    window.__loadGrimoireFallback = function (fileName) {
+      var s = document.createElement("script");
+      s.src = fileName;
+      document.head.appendChild(s);
+    };
+  </script>
+
+  <!-- 1B. Grimorio Solar y Lunar Polimórfico (12 Volúmenes en /datos_cartas/ con fallback a raíz) -->
+  <script src="datos_cartas/datos_sol_1.js" onerror="__loadGrimoireFallback('datos_sol_1.js')"></script>
+  <script src="datos_cartas/datos_sol_2.js" onerror="__loadGrimoireFallback('datos_sol_2.js')"></script>
+  <script src="datos_cartas/datos_sol_3.js" onerror="__loadGrimoireFallback('datos_sol_3.js')"></script>
+  <script src="datos_cartas/datos_sol_4.js" onerror="__loadGrimoireFallback('datos_sol_4.js')"></script>
+  <script src="datos_cartas/datos_sol_5.js" onerror="__loadGrimoireFallback('datos_sol_5.js')"></script>
+  <script src="datos_cartas/datos_sol_6.js" onerror="__loadGrimoireFallback('datos_sol_6.js')"></script>
+
+  <script src="datos_cartas/datos_luna_1.js" onerror="__loadGrimoireFallback('datos_luna_1.js')"></script>
+  <script src="datos_cartas/datos_luna_2.js" onerror="__loadGrimoireFallback('datos_luna_2.js')"></script>
+  <script src="datos_cartas/datos_luna_3.js" onerror="__loadGrimoireFallback('datos_luna_3.js')"></script>
+  <script src="datos_cartas/datos_luna_4.js" onerror="__loadGrimoireFallback('datos_luna_4.js')"></script>
+  <script src="datos_cartas/datos_luna_5.js" onerror="__loadGrimoireFallback('datos_luna_5.js')"></script>
+  <script src="datos_cartas/datos_luna_6.js" onerror="__loadGrimoireFallback('datos_luna_6.js')"></script>
+
+  <!-- 1C. Enciclopedia Iconográfica Rider-Waite-Smith (5 volúmenes locales) -->
+  <script src="datos_cartas/simbologia/simbologia_mayores.js?v=1"></script>
+  <script src="datos_cartas/simbologia/simbologia_bastos.js?v=1"></script>
+  <script src="datos_cartas/simbologia/simbologia_copas.js?v=1"></script>
+  <script src="datos_cartas/simbologia/simbologia_espadas.js?v=1"></script>
+  <script src="datos_cartas/simbologia/simbologia_oros.js?v=1"></script>
+
+  <!-- 2. Motor Unificador y Enrutador (78 Cartas) -->
+  <script src="motor_tarot.js?v=9"></script>
+
+  <!-- 3. Motor de Audio Sintético -->
+  <script src="motor_audio.js"></script>
+
+  <!-- 4. Motor Visual WebP (78 Cartas Rider-Waite-Smith en img/cartas/) -->
+  <script src="tarot_diorama_renderer.js?v=9"></script>
+
+  <!-- 5. Concilio del Velo Astral, Simbología UI y Layout Maestro del Códice -->
+  <script src="concilio_tarotistas.js?v=7"></script>
+  <script src="simbologia_ui.js?v=1"></script>
+  <script src="layout_arcano.js?v=14"></script>
+
+  <!-- 6. Arranque Blindado de la Aplicación (Compatible 100% con file:///) -->
+  <script>
+    (function mountCartaApp() {
+      const { useState, useEffect } = React;
+
+      function cleanSlug(str) {
+        return String(str || "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/(^-|-$)/g, "");
+      }
+
+      function getUnifiedPool() {
+        if (window.TAROT_DB) {
+          if (typeof window.TAROT_DB.getAllCards === "function") return window.TAROT_DB.getAllCards();
+          if (Array.isArray(window.TAROT_DB.all) && window.TAROT_DB.all.length > 0) return window.TAROT_DB.all;
+        }
+        const majors = window.MAJOR_ARCANA || (typeof MAJOR_ARCANA !== "undefined" ? MAJOR_ARCANA : []);
+        const minors = window.MINOR_ARCANA || (typeof MINOR_ARCANA !== "undefined" ? MINOR_ARCANA : []);
+        return majors.concat(minors);
+      }
+
+      if (!window.TarotRouter) {
+        window.TarotRouter = {};
+      }
+
+      if (typeof window.TarotRouter.getCard !== "function") {
+        window.TarotRouter.getCard = function (query) {
+          const pool = getUnifiedPool();
+          if (!pool || pool.length === 0) return null;
+          if (query === null || query === undefined || query === "") return pool[0];
+
+          const q = String(query).toLowerCase().trim();
+          const qSlug = cleanSlug(q);
+
+          const directMatch = pool.find(function (c) {
+            return (
+              String(c.id).toLowerCase() === q ||
+              (c.slug && c.slug === qSlug) ||
+              cleanSlug(c.name) === qSlug
+            );
+          });
+          if (directMatch) return directMatch;
+
+          if (window.TAROT_DB && typeof window.TAROT_DB.getCardByQuery === "function") {
+            return window.TAROT_DB.getCardByQuery(query);
+          }
+
+          return (
+            pool.find(function (c) {
+              return cleanSlug(c.name).indexOf(qSlug) !== -1;
+            }) || pool[0]
+          );
+        };
+      }
+
+      if (typeof window.TarotRouter.getNeighbors !== "function") {
+        window.TarotRouter.getNeighbors = function (card) {
+          const pool = getUnifiedPool();
+          if (!card || !pool || pool.length === 0) return { prev: null, next: null, related: [] };
+
+          if (window.TAROT_DB && typeof window.TAROT_DB.getNeighbors === "function") {
+            const dbNeighbors = window.TAROT_DB.getNeighbors(card.id);
+            const rootElem = card.rootElement || "Aire";
+            const relatedList = pool
+              .filter(function (c) {
+                return String(c.id) !== String(card.id) && (c.rootElement === rootElem || (c.correspondences && String(c.correspondences.element).indexOf(rootElem) !== -1));
+              })
+              .slice(0, 4);
+
+            return {
+              prev: dbNeighbors.prev,
+              next: dbNeighbors.next,
+              sameElement: dbNeighbors.sameElement || relatedList[0] || dbNeighbors.next,
+              related: dbNeighbors.related || relatedList
+            };
+          }
+
+          const idx = pool.findIndex(function (c) {
+            return String(c.id) === String(card.id);
+          });
+          const prev = idx !== -1 ? pool[(idx - 1 + pool.length) % pool.length] : pool[0];
+          const next = idx !== -1 ? pool[(idx + 1) % pool.length] : pool[1];
+          const related = pool.filter(function (c) { return String(c.id) !== String(card.id); }).slice(0, 4);
+
+          return { prev: prev, next: next, sameElement: related[0], related: related };
+        };
+      }
+
+      if (typeof window.TarotRouter.resolveCurrentUrl !== "function") {
+        window.TarotRouter.resolveCurrentUrl = function (defaultId) {
+          const fallback = defaultId !== undefined ? defaultId : "11";
+          const params = new URLSearchParams(window.location.search);
+          const requested = params.get("arcano") || params.get("id") || fallback;
+          const isShadow = params.get("modo") === "sombra" || params.get("invertida") === "1";
+
+          const baseCard = this.getCard(requested);
+          const resolvedCard =
+            window.TAROT_DB && typeof window.TAROT_DB.resolveCardForDraw === "function"
+              ? window.TAROT_DB.resolveCardForDraw(baseCard, isShadow, false)
+              : baseCard;
+
+          return {
+            card: resolvedCard || baseCard,
+            neighbors: this.getNeighbors(baseCard)
+          };
+        };
+      }
+
+      if (typeof window.TarotRouter.getLink !== "function") {
+        window.TarotRouter.getLink = function (cardOrId) {
+          const id = typeof cardOrId === "object" && cardOrId !== null ? cardOrId.id : cardOrId;
+          return "?arcano=" + encodeURIComponent(id);
+        };
+      }
+
+      if (typeof window.TarotRouter.navigateTo !== "function") {
+        window.TarotRouter.navigateTo = function (cardOrId) {
+          const url = this.getLink(cardOrId);
+          window.history.pushState({}, "", url);
+          window.dispatchEvent(new PopStateEvent("popstate"));
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+      }
+
+      function resolveRouteSafe() {
+        return window.TarotRouter.resolveCurrentUrl("11");
+      }
+
+      function AppCarta() {
+        const [routeData, setRouteData] = useState(resolveRouteSafe);
+
+        useEffect(function () {
+          function handleUrlChange() {
+            setRouteData(resolveRouteSafe());
+          }
+          window.addEventListener("popstate", handleUrlChange);
+          return function () {
+            window.removeEventListener("popstate", handleUrlChange);
+          };
+        }, []);
+
+        useEffect(function () {
+          if (routeData && routeData.card) {
+            document.title =
+              (routeData.card.seo && routeData.card.seo.title) ||
+              routeData.card.seoTitle ||
+              (routeData.card.name + " • Oráculo del Velo Astral");
+          }
+        }, [routeData]);
+
+        if (!routeData || !routeData.card) {
+          return React.createElement(
+            "div",
+            { className: "min-h-screen flex items-center justify-center font-display p-6 text-center text-amber-400" },
+            "Verificá que motor_tarot.js y datos_cartas.js estén en la misma carpeta."
+          );
+        }
+
+        const Layout = window.ArcanaPageLayout;
+        if (!Layout) {
+          return React.createElement(
+            "div",
+            { className: "min-h-screen flex items-center justify-center font-display p-6 text-center text-amber-400" },
+            "Error al compilar layout_arcano.js. Revisá la consola con F12."
+          );
+        }
+
+        return React.createElement(Layout, {
+          card: routeData.card,
+          neighbors: routeData.neighbors
+        });
+      }
+
+      const rootEl = document.getElementById("root");
+      if (rootEl) {
+        const root = ReactDOM.createRoot(rootEl);
+        root.render(React.createElement(AppCarta));
+      }
+    })();
+  </script>
+</body>
+</html>
